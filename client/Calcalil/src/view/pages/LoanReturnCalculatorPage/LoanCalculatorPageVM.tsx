@@ -24,44 +24,48 @@ export function useLoanCalculatorVM() {
   };
 
   const calculate = () => {
-    if (!months || !interest) return;
+  if (!months || !interest) return;
 
-    const r = interest / 100 / 12; 
-    const n = months;
+  const r = interest / 100 / 12;
+  const n = months;
 
-    if (loanOption === "spizer") {
-     
-      if (selectedOption === "monthly" && loanAmount) {
-        const M = (loanAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-        setMonthlyPayment(M);
-        setResult({ type: "monthly", value: M });
-      }
-
-      if (selectedOption === "loan" && monthlyPayment) {
-        const P = (monthlyPayment * (Math.pow(1 + r, n) - 1)) / (r * Math.pow(1 + r, n));
-        setLoanAmount(P);
-        setResult({ type: "loan", value: P });
-      }
+  if (loanOption === "spizer") {
+    if (selectedOption === "monthly" && loanAmount) {
+      const M = (loanAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const monthlyRounded = Math.round(M);
+      const totalRepayment = Math.round(M * n);
+      const totalInterest = Math.round(totalRepayment - loanAmount);
+      setResult({ monthlyPayment: monthlyRounded, totalRepayment, totalInterest });
     }
 
-    if (loanOption === "keren") {
-
-      if (loanAmount) {
-        const principalPortion = loanAmount / n;
-
-        const firstPayment = principalPortion + loanAmount * r;
-        const lastPayment = principalPortion + principalPortion * r; 
-        const avgPayment = (firstPayment + lastPayment) / 2;
-
-        setResult({
-          type: "keren",
-          first: firstPayment,
-          last: lastPayment,
-          avg: avgPayment,
-        });
-      }
+    if (selectedOption === "loan" && monthlyPayment) {
+      const P = (monthlyPayment * (Math.pow(1 + r, n) - 1)) / (r * Math.pow(1 + r, n));
+      const totalRepayment = Math.round(monthlyPayment * n);
+      const totalInterest = Math.round(totalRepayment - P);
+      setResult({ monthlyPayment, totalRepayment, totalInterest });
     }
-  };
+  }
+
+  if (loanOption === "keren") {
+    if (loanAmount) {
+      const principalPortion = loanAmount / n;
+      const firstPayment = Math.round(principalPortion + loanAmount * r);
+      const lastPayment = Math.round(principalPortion + principalPortion * r);
+
+      // Total repayment: sum of all payments = principal + total interest
+      // Total interest = sum of (remaining balance * r) for each month
+      let totalInterest = 0;
+      for (let i = 0; i < n; i++) {
+        const remainingBalance = loanAmount - principalPortion * i;
+        totalInterest += remainingBalance * r;
+      }
+      const totalRepayment = Math.round(loanAmount + totalInterest);
+      totalInterest = Math.round(totalInterest);
+
+      setResult({ firstPayment, lastPayment, totalRepayment, totalInterest });
+    }
+  }
+};
 
   return {
     isClicked,
