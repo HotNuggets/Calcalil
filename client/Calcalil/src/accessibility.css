@@ -1,0 +1,102 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY MODES
+   Classes are toggled on <html> by the accessibility widget
+   (src/view/components/AccessibilityWidget). Rules target #root so the
+   widget itself (rendered in a portal on <body>) is never affected.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Grayscale / invert ── */
+html.a11y-grayscale #root {
+  filter: grayscale(100%);
+}
+
+html.a11y-invert #root {
+  filter: invert(100%) hue-rotate(180deg);
+}
+html.a11y-invert #root img,
+html.a11y-invert #root video {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+/* ── High contrast ── */
+html.a11y-contrast body,
+html.a11y-contrast #root,
+html.a11y-contrast #root * {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.a11y-contrast #root a,
+html.a11y-contrast #root a * {
+  color: #FFEB3B !important;
+  text-decoration: underline !important;
+}
+html.a11y-contrast #root button,
+html.a11y-contrast #root input,
+html.a11y-contrast #root select,
+html.a11y-contrast #root textarea {
+  border: 2px solid #fff !important;
+}
+html.a11y-contrast #root button:hover,
+html.a11y-contrast #root button:focus {
+  color: #FFEB3B !important;
+  border-color: #FFEB3B !important;
+}
+html.a11y-contrast #root ::placeholder {
+  color: #ccc !important;
+}
+/* keep chart lines visible */
+html.a11y-contrast #root svg * {
+  background-color: transparent !important;
+}
+
+/* ── Highlight links ── */
+html.a11y-links #root a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  outline: 2px dashed #FACC15 !important;
+  outline-offset: 2px;
+  font-weight: 700 !important;
+}
+
+/* ── Readable font ── */
+html.a11y-readable #root,
+html.a11y-readable #root * {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+}
+
+/* ── Text spacing (WCAG 1.4.12 values) ── */
+html.a11y-spacing #root * {
+  line-height: 1.8 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html.a11y-spacing #root p {
+  margin-bottom: 2em !important;
+}
+
+/* ── Stop animations ── */
+html.a11y-no-anim *,
+html.a11y-no-anim *::before,
+html.a11y-no-anim *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ── Big cursor ── */
+html.a11y-big-cursor,
+html.a11y-big-cursor * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M6 4 L6 40 L16 30 L23 45 L30 42 L23 27 L38 27 Z' fill='black' stroke='white' stroke-width='3' stroke-linejoin='round'/></svg>") 6 4, auto !important;
+}
+
+/* ── Strong focus indicator ── */
+html.a11y-focus *:focus,
+html.a11y-focus *:focus-visible {
+  outline: 4px solid #FACC15 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #1A1D2E !important;
+}

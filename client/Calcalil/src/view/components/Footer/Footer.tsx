@@ -17,6 +17,8 @@ const Footer = () => {
           <Link to="/privacy">מדיניות פרטיות</Link>
           <span className={styles.separator}>•</span>
           <Link to="/contact">צור קשר</Link>
+          <span className={styles.separator}>•</span>
+          <Link to="/accessibility">הצהרת נגישות</Link>
         </div>
 
         <div className={styles.copyright}>

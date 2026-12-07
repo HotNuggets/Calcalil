@@ -4,6 +4,7 @@ import './index.css'
 import { RouterProvider } from 'react-router-dom'
 import { router } from './router.tsx'
 import './global.css'
+import './accessibility.css'
 import { AuthProvider } from './contexts/AuthContext'  // ← ADD THIS
 
 

@@ -15,69 +15,81 @@ import ProtectedRoute from "../src/view/components/ProtectedRoute";
 import ExpensesSummaryPage from "../src/view/pages/ExpensesPage/PeriodicSummaryPage/PeriodicSummaryPage"
 import NasdaqPage from "./view/pages/NasdaqPage/NasdaqPage";
 import DeleteAccountPage from "./view/pages/DeleteAccountPage/DeleteAccountPage";
+import AccessibilityStatementPage from "./view/pages/AccessibilityStatementPage/AccessibilityStatementPage";
+import RootLayout from "./view/components/RootLayout";
 
 export const router = createBrowserRouter([
-  // ── Public Routes (no login required) ──
   {
-    path: "/login",
-    element: <LoginPage />,
-  },
-  {
-    path: "/reset-password",
-    element: <ResetPasswordPage />,
-  },
-  {
-    path: "/",
-    element: <WelcomePage />,
-  },
-  {
-    path: "/loan",
-    element: <LoanCalculatorPage />,
-  },
-  {
-    path: "/savings",
-    element: <SavingsCalculatorPage />,
-  },
-  {
-    path: "/mortgage",
-    element: <MortgageCalculatorPage />,
-  },
-  {
-    path: "/SNP",
-    element: <SNPPage />,
-  },
-  {
-    path: "/Salary",
-    element: <SalaryCalculator />,
-  },
-  {
-    path: "/privacy",
-    element: <PrivacyPolicyPage />,
-  },
-  {
-    path: "/Terms",
-    element: <TermsOfServicePage />,
-  },
-  {
-    path: "/contact",
-    element: <ContactPage />,
-  },
+    // Root layout: renders the floating accessibility button on every page
+    element: <RootLayout />,
+    children: [
+      // ── Public Routes (no login required) ──
+      {
+        path: "/login",
+        element: <LoginPage />,
+      },
+      {
+        path: "/reset-password",
+        element: <ResetPasswordPage />,
+      },
+      {
+        path: "/",
+        element: <WelcomePage />,
+      },
+      {
+        path: "/loan",
+        element: <LoanCalculatorPage />,
+      },
+      {
+        path: "/savings",
+        element: <SavingsCalculatorPage />,
+      },
+      {
+        path: "/mortgage",
+        element: <MortgageCalculatorPage />,
+      },
+      {
+        path: "/SNP",
+        element: <SNPPage />,
+      },
+      {
+        path: "/Salary",
+        element: <SalaryCalculator />,
+      },
+      {
+        path: "/privacy",
+        element: <PrivacyPolicyPage />,
+      },
+      {
+        path: "/Terms",
+        element: <TermsOfServicePage />,
+      },
+      {
+        path: "/contact",
+        element: <ContactPage />,
+      },
+      {
+        path: "/accessibility",
+        element: <AccessibilityStatementPage />,
+      },
 
-  // ── Protected Routes (login required) ──
-  {
-    path: "/expenses",
-    element: <ProtectedRoute><ExpensesPage /></ProtectedRoute>,
-  },
-  {
-  path: "/expenses/summary",
-  element: <ProtectedRoute><ExpensesSummaryPage /></ProtectedRoute>,
-},
-{
-    path: "/nasdaq",
-    element: <NasdaqPage />,
-  },
-  {
-    path: "/delete-account",
-    element: <DeleteAccountPage />,
+      // ── Protected Routes (login required) ──
+      {
+        path: "/expenses",
+        element: <ProtectedRoute><ExpensesPage /></ProtectedRoute>,
+      },
+      {
+        path: "/expenses/summary",
+        element: <ProtectedRoute><ExpensesSummaryPage /></ProtectedRoute>,
+      },
+      {
+        path: "/nasdaq",
+        element: <NasdaqPage />,
+      },
+      {
+        path: "/delete-account",
+        element: <DeleteAccountPage />,
+      },
+    ],
   },
 ]);

@@ -1,0 +1,232 @@
+$font: 'Heebo', Arial, sans-serif;
+$indigo: #4F46E5;
+$indigo-dark: #3730A3;
+$text: #1A1D2E;
+$muted: #5A6185;
+$border: #E2E6F0;
+
+// Rendered in a portal on <body>, outside #root, so page-level
+// zoom / filters from the accessibility options never affect it.
+.widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2147483000;
+  font-family: $font;
+  font-size: 16px;
+  color: $text;
+  direction: rtl;
+}
+
+.trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: $indigo;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+
+  &:hover {
+    background: $indigo-dark;
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #FACC15;
+    outline-offset: 3px;
+  }
+
+  &.active::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #22C55E;
+    border: 2px solid #fff;
+  }
+}
+
+.triggerText {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.panel {
+  position: absolute;
+  bottom: 76px;
+  left: 0;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  background: #fff;
+  border: 2px solid $indigo;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  text-align: right;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: $text;
+}
+
+.closeBtn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid $border;
+  border-radius: 50%;
+  background: #fff;
+  color: $text;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover { border-color: $indigo; color: $indigo; }
+}
+
+.textSize {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: 2px solid $border;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.textSizeLabel {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.textSizeControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sizeBtn {
+  width: 40px;
+  height: 36px;
+  border: 2px solid $indigo;
+  border-radius: 8px;
+  background: #fff;
+  color: $indigo;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { background: $indigo; color: #fff; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.sizeValue {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 8px 4px;
+  border: 2px solid $border;
+  border-radius: 12px;
+  background: #F8F9FC;
+  color: $text;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover { border-color: $indigo; }
+}
+
+.optionOn {
+  background: $indigo;
+  border-color: $indigo;
+  color: #fff;
+}
+
+.optionIcon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.resetBtn {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid $text;
+  border-radius: 12px;
+  background: #fff;
+  color: $text;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+
+  &:hover:not(:disabled) { background: $text; color: #fff; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.statementLink {
+  display: block;
+  text-align: center;
+  color: $indigo !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline !important;
+}
+
+.panel button:focus-visible,
+.panel a:focus-visible {
+  outline: 3px solid #FACC15;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .widget { bottom: 12px; left: 12px; }
+  .trigger { width: 54px; height: 54px; }
+  .triggerText { display: none; }
+  .panel { bottom: 66px; max-width: calc(100vw - 24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .option { transition: none; }
+}
