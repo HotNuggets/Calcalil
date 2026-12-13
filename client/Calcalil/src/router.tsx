@@ -17,6 +17,7 @@ import NasdaqPage from "./view/pages/NasdaqPage/NasdaqPage";
 import DeleteAccountPage from "./view/pages/DeleteAccountPage/DeleteAccountPage";
 import AccessibilityStatementPage from "./view/pages/AccessibilityStatementPage/AccessibilityStatementPage";
 import RootLayout from "./view/components/RootLayout";
+import PortfolioSharesPage from "./view/pages/PortfolioSharesPage/PortfolioSharesPage";
 
 export const router = createBrowserRouter([
   {
@@ -81,6 +82,10 @@ export const router = createBrowserRouter([
       {
         path: "/expenses/summary",
         element: <ProtectedRoute><ExpensesSummaryPage /></ProtectedRoute>,
+      },
+      {
+        path: "/portfolio-shares",
+        element: <ProtectedRoute><PortfolioSharesPage /></ProtectedRoute>,
       },
       {
         path: "/nasdaq",

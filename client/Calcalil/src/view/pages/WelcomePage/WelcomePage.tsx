@@ -47,6 +47,9 @@ const WelcomePage = () => {
               <Link to="/nasdaq">
                 <button className={styles.btnTool}>מדד נסדאק בישראל</button>
               </Link>
+              <Link to="/portfolio-shares">
+                <button className={styles.btnTool}>חלוקת תיק השקעות משפחתי</button>
+              </Link>
             </div>
           </div>
 

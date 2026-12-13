@@ -1,0 +1,617 @@
+@use "sass:color";
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
+
+// ─── Design Tokens (same as ExpensesPage) ─────────────────────────────────────
+$font:          'Heebo', sans-serif;
+$bg:            #F4F6FB;
+$bg-card:       #FFFFFF;
+$bg-deep:       #F0F2F8;
+$text:          #1A1D2E;
+$muted:         #7B83A8;
+$faint:         #9BA3C4;
+$indigo:        #4F46E5;
+$indigo-light:  #EEF2FF;
+$green:         #059669;
+$green-light:   #D1FAE5;
+$red:           #DC2626;
+$red-light:     #FEE2E2;
+$amber-light:   #FEF3C7;
+$amber:         #B45309;
+$violet:        #7C3AED;
+$border:        #E2E6F0;
+$border-subtle: #EAECF4;
+$radius-sm:     12px;
+$radius-md:     16px;
+$radius-lg:     20px;
+$shadow-sm:     0 1px 4px rgba(26, 29, 46, 0.07);
+$shadow-md:     0 4px 16px rgba(26, 29, 46, 0.09);
+$shadow-lg:     0 8px 32px rgba(26, 29, 46, 0.10);
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+.container {
+  min-height: 100vh;
+  background: $bg;
+  padding: 0 20px 80px;
+  font-family: $font;
+  color: $text;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+.content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(24px, 5vw, 40px);
+  font-weight: 900;
+  margin: 0 0 12px 0;
+  text-align: center;
+  background: linear-gradient(90deg, $indigo, $violet, $indigo);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+  line-height: 1.2;
+}
+
+.subtitle {
+  text-align: center;
+  color: $muted;
+  font-size: 16px;
+  max-width: 640px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Loading ──────────────────────────────────────────────────────────────────
+.loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $bg;
+  color: $muted;
+  font-family: $font;
+  gap: 16px;
+  direction: rtl;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid $border;
+  border-top-color: $indigo;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+// ─── Portfolio bar ────────────────────────────────────────────────────────────
+.portfolioBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 16px 20px;
+  box-shadow: $shadow-sm;
+}
+
+.portfolioSelect {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  label {
+    font-weight: 700;
+  }
+
+  .select {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+.inlineForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 520px;
+}
+
+// ─── Cards ────────────────────────────────────────────────────────────────────
+.card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 28px;
+  box-shadow: $shadow-sm;
+  margin-bottom: 24px;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.explain {
+  p {
+    color: $muted;
+    line-height: 1.7;
+    margin: 0 0 12px;
+  }
+
+  .hint {
+    background: $indigo-light;
+    color: $indigo;
+    border-radius: $radius-sm;
+    padding: 12px 14px;
+    margin: 0;
+  }
+}
+
+// ─── Summary ──────────────────────────────────────────────────────────────────
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summaryCard {
+  background: linear-gradient(135deg, $bg-deep, $bg-card);
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 20px;
+  text-align: center;
+
+  &.income {
+    background: linear-gradient(135deg, $green-light, $bg-card);
+    border-color: color.adjust($green-light, $lightness: -8%);
+  }
+
+  &.expense {
+    background: linear-gradient(135deg, $red-light, $bg-card);
+    border-color: color.adjust($red-light, $lightness: -8%);
+  }
+
+  &.savings {
+    background: linear-gradient(135deg, $indigo-light, $bg-card);
+    border-color: color.adjust($indigo-light, $lightness: -8%);
+  }
+}
+
+.summaryLabel {
+  font-size: 13px;
+  color: $muted;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.summaryValue {
+  font-size: clamp(20px, 3.5vw, 28px);
+  font-weight: 900;
+  line-height: 1;
+  direction: ltr;
+}
+
+.summaryNote {
+  font-size: 12px;
+  margin-top: 8px;
+  color: $muted;
+}
+
+.positive { color: $green; }
+.negative { color: $red; }
+
+// ─── Chart ────────────────────────────────────────────────────────────────────
+.chartContainer {
+  width: 100%;
+  height: 320px;
+  direction: ltr;
+  background: $bg-deep;
+  border-radius: $radius-md;
+  padding: 16px;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+// ─── Tables ───────────────────────────────────────────────────────────────────
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th {
+    text-align: right;
+    font-weight: 700;
+    color: $muted;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-bottom: 1.5px solid $border;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid $border-subtle;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  tbody tr:hover {
+    background: $bg-deep;
+  }
+}
+
+.warnRow {
+  background: $amber-light;
+}
+
+.warning {
+  color: $amber;
+  font-size: 12px;
+  white-space: normal;
+  margin-top: 4px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.badgeDeposit,
+.badgeWithdraw {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badgeDeposit {
+  background: $green-light;
+  color: $green;
+}
+
+.badgeWithdraw {
+  background: $red-light;
+  color: $red;
+}
+
+// ─── Inputs ───────────────────────────────────────────────────────────────────
+.inputGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  span {
+    font-size: 13px;
+    font-weight: 600;
+    color: $muted;
+  }
+}
+
+.fieldHint {
+  font-size: 13px;
+  color: $faint;
+  line-height: 1.5;
+}
+
+.input,
+.select {
+  width: 100%;
+  background: $bg-card;
+  border: 1.5px solid $border;
+  border-radius: $radius-sm;
+  padding: 12px 14px;
+  font-family: $font;
+  font-size: 15px;
+  color: $text;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-weight: 500;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: $indigo;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+
+  &:disabled {
+    background: $bg-deep;
+    color: $muted;
+  }
+
+  &::placeholder {
+    color: $faint;
+    font-weight: 400;
+  }
+}
+
+// ─── Buttons ──────────────────────────────────────────────────────────────────
+.button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: $radius-sm;
+  background: linear-gradient(135deg, $indigo, $violet);
+  color: #fff;
+  font-family: $font;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: $shadow-sm;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.secondary {
+    background: $bg-deep;
+    color: $text;
+    border: 1px solid $border;
+
+    &:hover {
+      border-color: $indigo;
+      color: $indigo;
+    }
+  }
+
+  &.danger {
+    background: $red-light;
+    color: $red;
+
+    &:hover {
+      background: $red;
+      color: #fff;
+    }
+  }
+}
+
+.saveButton {
+  padding: 14px 24px;
+  border: none;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, $green, #047857);
+  color: #fff;
+  font-family: $font;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: $shadow-md;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.typeToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: $bg-deep;
+  padding: 6px;
+  border-radius: $radius-md;
+}
+
+.toggle,
+.toggleActive {
+  padding: 10px;
+  border: none;
+  border-radius: $radius-sm;
+  font-family: $font;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle {
+  background: transparent;
+  color: $muted;
+
+  &:hover {
+    color: $indigo;
+  }
+}
+
+.toggleActive {
+  background: $bg-card;
+  color: $indigo;
+  box-shadow: $shadow-sm;
+}
+
+.iconBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  border-radius: 6px;
+
+  &:hover {
+    background: $bg-card;
+  }
+}
+
+.deleteButton {
+  background: none;
+  border: none;
+  color: $red;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+
+  &:hover {
+    background: $red;
+    color: #fff;
+    transform: rotate(90deg);
+  }
+}
+
+// ─── Members ──────────────────────────────────────────────────────────────────
+.memberList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.memberItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: $indigo-light;
+  border: 1px solid color.adjust($indigo-light, $lightness: -8%);
+  padding: 8px 12px;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  font-weight: 600;
+  color: $indigo;
+
+  .dot {
+    margin-left: 4px;
+  }
+}
+
+.memberName {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ─── Empty State ──────────────────────────────────────────────────────────────
+.emptyState {
+  text-align: center;
+  padding: 48px 20px;
+  color: $muted;
+
+  .emptyIcon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  .emptyText {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .emptySubtext {
+    font-size: 14px;
+    color: $faint;
+  }
+}
+
+// ─── Mobile ───────────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 16px 60px;
+  }
+
+  .summaryGrid,
+  .inputGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .chartContainer {
+    height: 260px;
+  }
+
+  .inlineForm {
+    min-width: 0;
+    width: 100%;
+  }
+}
