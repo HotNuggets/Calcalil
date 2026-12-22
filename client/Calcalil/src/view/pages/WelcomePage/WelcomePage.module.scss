@@ -35,6 +35,23 @@ $shadow-md: 0 4px 16px rgba(26, 29, 46, 0.09);
   width: 100%;
 }
 
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 24px 0;
+}
+
+.description {
+  max-width: 560px;
+  font-size: clamp(16px, 3vw, 18px);
+  line-height: 1.7;
+  color: $text;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
 .title {
   font-size: clamp(36px, 8vw, 64px);
   font-weight: 900;

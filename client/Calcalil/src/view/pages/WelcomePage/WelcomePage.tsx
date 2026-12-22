@@ -11,7 +11,18 @@ const WelcomePage = () => {
       <Analytics /> 
       
       <div className={styles.content}>
+        <img
+          src="/calcalil-logo.png"
+          alt="Calcalil – מחשבונים פיננסיים"
+          className={styles.logo}
+          width={892}
+          height={340}
+        />
         <h1 className={styles.title}>ברוך הבא!</h1>
+        <p className={styles.description}>
+          Calcalil מרכז במקום אחד מחשבונים וכלים פיננסיים פשוטים לשימוש: חישוב
+          הלוואות, חיסכון וצמיחת שכר, מעקב הוצאות, מדדי מניות וחלוקת תיק השקעות משפחתי.
+        </p>
         <p className={styles.subtitle}>בחר כלי כדי להתחיל:</p>
         
         <div className={styles.sections}>
